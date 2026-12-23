@@ -122,7 +122,8 @@ async function tick() {
   const account = await api("/v1/account");
   const equity = num(account.equity);
   const positionsRaw = await api("/v1/positions");
-  const positions = (positionsRaw.positions || positionsRaw || [])
+  const positionList = positionsRaw.items || positionsRaw.positions || positionsRaw || [];
+  const positions = positionList
     .filter((p) => p.asset_class === "stock" && Math.abs(num(p.qty)) > 0);
   const held = {};
   for (const p of positions) held[p.symbol] = p;
