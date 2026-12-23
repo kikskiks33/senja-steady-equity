@@ -1,0 +1,5 @@
+bot-state.json
+bot.log
+output/
+*.secret.json
+.env
